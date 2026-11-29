@@ -1099,7 +1099,7 @@ const DUELL_AI = createDuellAi({ llmEnv: ENV, shared: DUELL.shared, auth: AUTH, 
 const CREDIT = createCredit(), MOD = createMod();
 const DECK = createDeck({ shared: DUELL.shared, who: DUELL_AI.who, credit: CREDIT, mod: MOD, blockLink: (id) => SHORT.block(id) });
 // who may build Freie Karte 2 (free quota, plans, day caps), one place: lib/duell-plan.mjs; payment: lib/duell-zahlung.mjs (none)
-const PLAN = createPlan({ credit: CREDIT, shared: DUELL.shared, who: DUELL_AI.who, zahlung: createZahlung(), vouchersOn: () => VOUCHERS.on(),
+const PLAN = createPlan({ vorher: (key) => DUELL_AI.freiFormular(key), credit: CREDIT, shared: DUELL.shared, who: DUELL_AI.who, zahlung: createZahlung(), vouchersOn: () => VOUCHERS.on(),
   laufend: (owner) => BAU.laufend(owner), auftraege: (owner) => KLAERUNG.store.ids().map((id) => KLAERUNG.store.get(id)).filter((o) => o && o.owner === owner) });
 const VOUCHERS = createVouchers({ shared: DUELL.shared, who: DUELL_AI.who, credit: CREDIT, plan: PLAN }); // "Aufladen per Gutschein": codes only from DUELL_VOUCHERS
 Object.assign(DUELL.shared, { credit: CREDIT, mod: MOD, vouchers: VOUCHERS, plan: PLAN });
