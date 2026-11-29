@@ -513,8 +513,8 @@
     "default": null,
     "x-field": "list",
     "x-label": {
-     "de": "Strecke in 3 Abschnitten",
-     "en": "Route in 3 sections"
+     "de": "Strecke, 3 Abschnitte",
+     "en": "Route, 3 sections"
     },
     "items": {
      "type": "object",
@@ -766,8 +766,8 @@
     "default": null,
     "x-field": "media.local",
     "x-label": {
-     "de": "Eigenes Foto als Figur",
-     "en": "Own photo as hero"
+     "de": "Foto als Figur",
+     "en": "Photo as hero"
     }
    },
    "hintergrund": {
@@ -779,8 +779,8 @@
     "default": null,
     "x-field": "media.local",
     "x-label": {
-     "de": "Eigenes Foto als Hintergrund",
-     "en": "Own photo as background"
+     "de": "Foto als Hintergrund",
+     "en": "Photo as background"
     }
    },
    "col": {

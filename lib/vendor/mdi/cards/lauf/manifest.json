@@ -362,8 +362,8 @@
     ],
     "x-field": "list",
     "x-label": {
-     "de": "Gegner bewegen sich so:",
-     "en": "Enemies move like this:"
+     "de": "Gegner-Bewegung",
+     "en": "Enemy movement"
     }
    },
    "g": {
@@ -633,8 +633,8 @@
     "default": null,
     "x-field": "media.local",
     "x-label": {
-     "de": "Eigenes Foto als Figur",
-     "en": "Own photo as runner"
+     "de": "Foto als Figur",
+     "en": "Photo as runner"
     }
    },
    "hintergrund": {
@@ -646,8 +646,8 @@
     "default": null,
     "x-field": "media.local",
     "x-label": {
-     "de": "Eigenes Foto als Hintergrund",
-     "en": "Own photo as background"
+     "de": "Foto als Hintergrund",
+     "en": "Photo as background"
     }
    },
    "col": {

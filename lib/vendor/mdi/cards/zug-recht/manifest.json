@@ -13,12 +13,12 @@
     "en": "A third person gives the verdict."
   },
   "howto": {
-    "de": "Ihr streitet über eine Frage. Jeder schreibt einen Satz. Dann fällt Spieler 1 das Urteil mit Begründung.",
-    "en": "You argue about a question. Each writes one sentence. Then player 1 gives the verdict with a reason."
+    "de": "Streitfrage: jeder ein Satz. Spieler 1 urteilt.",
+    "en": "Argument: one line each. Player 1 judges."
   },
   "rule": {
-    "de": "Ihr streitet über eine Frage. Jeder schreibt einen Satz. Dann fällt Spieler 1 das Urteil mit Begründung.",
-    "en": "You argue about a question. Each writes one sentence. Then player 1 gives the verdict with a reason."
+    "de": "Streitfrage: jeder ein Satz. Spieler 1 urteilt.",
+    "en": "Argument: one line each. Player 1 judges."
   },
   "seats": {
     "de": [

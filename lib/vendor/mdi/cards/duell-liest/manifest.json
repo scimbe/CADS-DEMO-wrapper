@@ -13,12 +13,12 @@
     "en": "Ten rounds. It keeps count."
   },
   "howto": {
-    "de": "Stell deinen Agenten ein: Mut, Frechheit, Geduld. Er spielt allein gegen den Gegner. Danach forderst du jemanden heraus, dessen Agent gegen deinen antritt.",
-    "en": "Set up your agent: courage, cheek, patience. It plays on its own against the rival. Then you challenge someone whose agent takes on yours."
+    "de": "Agent einstellen, spielen lassen, dann herausfordern.",
+    "en": "Set up your agent, let it play, challenge."
   },
   "rule": {
-    "de": "Dein Agent spielt nach seinen Reglern. Wer mehr Punkte holt, gewinnt.",
-    "en": "Your agent plays by its sliders. More points wins."
+    "de": "🤖 Dein Agent spielt. Mehr Punkte gewinnt.",
+    "en": "🤖 Your agent plays. Most points wins."
   },
   "seats": {
     "de": [
@@ -187,8 +187,8 @@
         "x-field": "text",
         "x-model": true,
         "x-label": {
-          "de": "Dein Wort (Rap, Auktion, Deck)",
-          "en": "Your word (rap, auction, deck)"
+          "de": "Dein Wort",
+          "en": "Your word"
         }
       },
       "bn": {
@@ -254,8 +254,8 @@
         "default": 50,
         "x-field": "slide",
         "x-label": {
-          "de": "Mut deines Agenten (Start)",
-          "en": "Your agent courage (start)"
+          "de": "Mut deines Agenten",
+          "en": "Agent courage"
         }
       },
       "ac": {
@@ -265,8 +265,8 @@
         "default": 50,
         "x-field": "slide",
         "x-label": {
-          "de": "Frechheit deines Agenten (Start)",
-          "en": "Your agent cheek (start)"
+          "de": "Frechheit deines Agenten",
+          "en": "Agent cheek"
         }
       },
       "ap": {
@@ -276,8 +276,8 @@
         "default": 50,
         "x-field": "slide",
         "x-label": {
-          "de": "Geduld deines Agenten (Start)",
-          "en": "Your agent patience (start)"
+          "de": "Geduld deines Agenten",
+          "en": "Agent patience"
         }
       },
       "title": {
@@ -385,7 +385,11 @@
       "label": {
         "de": "Gegner",
         "en": "Rival"
-      }
+      },
+      "at": [
+        0.7,
+        0.36
+      ]
     },
     {
       "id": "agent",
@@ -436,8 +440,8 @@
         "en": "Tune it. Send it out."
       },
       "rule": {
-        "de": "Schere, Stein, Papier: Stell deinen Agenten ein, er spielt neun Runden gegen den Kaktus. Mehr Siege gewinnen.",
-        "en": "Rock, paper, scissors: set up your agent, it plays nine rounds against the cactus. More wins win."
+        "de": "🪨📄✂️ Neun Runden. Mehr Siege gewinnt.",
+        "en": "🪨📄✂️ Nine rounds. Most wins wins."
       },
       "params": {
         "m": "rps",
@@ -464,14 +468,14 @@
         "en": "All courage, no plan."
       },
       "rule": {
-        "de": "Schere, Stein, Papier gegen einen geduldigen Gegner: Viel Mut und Frechheit gegen viel Geduld. Mehr Siege gewinnen.",
-        "en": "Rock, paper, scissors against a patient rival: lots of courage and cheek against lots of patience. More wins win."
+        "de": "🪨📄✂️ Mutig gegen geduldig. Mehr Siege gewinnt.",
+        "en": "🪨📄✂️ Bold against patient. Most wins wins."
       },
       "params": {
         "m": "rps",
         "set": 0,
         "w": "",
-        "bn": "Sir Blinker",
+        "bn": "Sir Funkel",
         "be": "🛸",
         "br": 20,
         "bc": 20,
@@ -492,8 +496,8 @@
         "en": "Beat the statistics."
       },
       "rule": {
-        "de": "Spiel zehn Hände gegen einen Agenten, der dich lesen will. Sei unberechenbar, dann gewinnst du.",
-        "en": "Play ten hands against an agent that tries to read you. Be unpredictable to win."
+        "de": "🐸🦆🐌 Zehn Hände. Sei unberechenbar.",
+        "en": "🐸🦆🐌 Ten hands. Be unpredictable."
       },
       "params": {
         "m": "mind",
@@ -520,14 +524,14 @@
         "en": "Patience at 100. Please, thank you."
       },
       "rule": {
-        "de": "Dein Agent rappt vier Runden gegen Sir Blinker, so höflich wie möglich. Mehr Punkte gewinnen.",
-        "en": "Your agent raps four rounds against Sir Blinky, as politely as possible. More points win."
+        "de": "🎤 Vier Runden, ganz höflich. Mehr Punkte gewinnt.",
+        "en": "🎤 Four polite rounds. Most points wins."
       },
       "params": {
         "m": "rap",
         "set": 0,
         "w": "Danke",
-        "bn": "Sir Blinker",
+        "bn": "Sir Funkel",
         "be": "🛸",
         "br": 20,
         "bc": 5,
@@ -548,8 +552,8 @@
         "en": "Monday is the rival."
       },
       "rule": {
-        "de": "Dein Agent rappt vier Runden gegen den Montag. Mehr Punkte gewinnen.",
-        "en": "Your agent raps four rounds against Monday. More points win."
+        "de": "🎤 Vier Runden gegen Montag. Mehr Punkte gewinnt.",
+        "en": "🎤 Four rounds against Monday. Most points wins."
       },
       "params": {
         "m": "rap",
@@ -576,8 +580,8 @@
         "en": "100 coins. Zero sense."
       },
       "rule": {
-        "de": "Dein Agent bietet mit 100 Münzen auf vier Quatsch-Dinge. Wer mehr Gewinn macht, gewinnt.",
-        "en": "Your agent bids 100 coins on four nonsense items. More profit wins."
+        "de": "🪙 100 Münzen, vier Dinge. Mehr Gewinn gewinnt.",
+        "en": "🪙 100 coins, four items. Most profit wins."
       },
       "params": {
         "m": "auction",
@@ -604,8 +608,8 @@
         "en": "On the call. Clock's ticking."
       },
       "rule": {
-        "de": "60 Sekunden: Löst Aufgabe um Aufgabe, zum Beispiel im Videoanruf.",
-        "en": "60 seconds: solve task after task, for example on a video call."
+        "de": "⏱️ 60 Sekunden, Aufgabe um Aufgabe.",
+        "en": "⏱️ 60 seconds, task after task."
       },
       "params": {
         "m": "deck",
@@ -635,8 +639,8 @@
         "en": "Change your voice. They guess."
       },
       "rule": {
-        "de": "60 Sekunden Aufgaben mit verstellter Stimme, zum Beispiel im Videoanruf.",
-        "en": "60 seconds of tasks with a disguised voice, for example on a video call."
+        "de": "⏱️ 60 Sekunden Aufgaben mit verstellter Stimme.",
+        "en": "⏱️ 60 seconds of tasks, disguised voice."
       },
       "params": {
         "m": "deck",
@@ -654,6 +658,166 @@
       "modes": [
         "alone"
       ]
+    },
+    {
+      "id": "duell-elemente",
+      "chip": {
+        "de": "🔥 💧 🌱",
+        "en": "🔥 💧 🌱"
+      },
+      "title": {
+        "de": "Feuer, Wasser, Agent",
+        "en": "Fire, water, agent"
+      },
+      "teaser": {
+        "de": "Deine drei Zeichen, deine Regeln.",
+        "en": "Your three signs, your rules."
+      },
+      "rule": {
+        "de": "🔥💧🌱 Neun Runden. Mehr Siege gewinnt.",
+        "en": "🔥💧🌱 Nine rounds. Most wins wins."
+      },
+      "params": {
+        "m": "rps",
+        "set": 1,
+        "w": "",
+        "bn": "Der Föhn",
+        "be": "🔌",
+        "br": 60,
+        "bc": 40,
+        "bp": 50,
+        "ar": 50,
+        "ac": 50,
+        "ap": 50
+      }
+    },
+    {
+      "id": "duell-snacks",
+      "chip": {
+        "de": "🍕 🧃 🍩",
+        "en": "🍕 🧃 🍩"
+      },
+      "title": {
+        "de": "Pizza schlägt Saft",
+        "en": "Pizza beats juice"
+      },
+      "teaser": {
+        "de": "Wer sagt das? Dein Agent.",
+        "en": "Says who? Your agent."
+      },
+      "rule": {
+        "de": "🍕🧃🍩 Neun Runden. Mehr Siege gewinnt.",
+        "en": "🍕🧃🍩 Nine rounds. Most wins wins."
+      },
+      "params": {
+        "m": "rps",
+        "set": 2,
+        "w": "",
+        "bn": "Socken-Bot",
+        "be": "🧦",
+        "br": 40,
+        "bc": 60,
+        "bp": 60,
+        "ar": 50,
+        "ac": 50,
+        "ap": 50
+      }
+    },
+    {
+      "id": "rap-toaster",
+      "chip": {
+        "de": "🍞 Rap",
+        "en": "🍞 Rap"
+      },
+      "title": {
+        "de": "Toaster gegen Föhn",
+        "en": "Toaster vs hairdryer"
+      },
+      "teaser": {
+        "de": "Küchenbeef mit Beat.",
+        "en": "Kitchen beef with a beat."
+      },
+      "rule": {
+        "de": "🎤 Vier Runden Rap. Mehr Punkte gewinnt.",
+        "en": "🎤 Four rap rounds. Most points wins."
+      },
+      "params": {
+        "m": "rap",
+        "set": 0,
+        "w": "Brot",
+        "bn": "Der Föhn",
+        "be": "🔌",
+        "br": 50,
+        "bc": 90,
+        "bp": 10,
+        "ar": 50,
+        "ac": 50,
+        "ap": 50
+      }
+    },
+    {
+      "id": "auktion-schatten",
+      "chip": {
+        "de": "👤 Auktion",
+        "en": "👤 Auction"
+      },
+      "title": {
+        "de": "Wer bietet für den Schatten?",
+        "en": "Who bids on the shadow?"
+      },
+      "teaser": {
+        "de": "Dein Agent will ihn. Warum auch immer.",
+        "en": "Your agent wants it. Who knows why."
+      },
+      "rule": {
+        "de": "🪙 100 Münzen bieten. Mehr Gewinn gewinnt.",
+        "en": "🪙 Bid 100 coins. Most profit wins."
+      },
+      "params": {
+        "m": "auction",
+        "set": 0,
+        "w": "Mein Schatten",
+        "bn": "Der Zähler",
+        "be": "👾",
+        "br": 70,
+        "bc": 50,
+        "bp": 20,
+        "ar": 50,
+        "ac": 50,
+        "ap": 50
+      }
+    },
+    {
+      "id": "auktion-geduld",
+      "chip": {
+        "de": "🍪 Geduld",
+        "en": "🍪 Patience"
+      },
+      "title": {
+        "de": "Spar dir das Finale auf",
+        "en": "Save it for the finale"
+      },
+      "teaser": {
+        "de": "Wer zu früh bietet, schaut zu.",
+        "en": "Bid too soon and you just watch."
+      },
+      "rule": {
+        "de": "🪙 Gegen Geduld bieten. Mehr Gewinn gewinnt.",
+        "en": "🪙 Bid against patience. Most profit wins."
+      },
+      "params": {
+        "m": "auction",
+        "set": 0,
+        "w": "Goldener Keks",
+        "bn": "Frau Lötkolben",
+        "be": "🦾",
+        "br": 40,
+        "bc": 30,
+        "bp": 90,
+        "ar": 50,
+        "ac": 50,
+        "ap": 50
+      }
     }
   ]
 }

@@ -14,12 +14,12 @@
     "en": "No cash, still a gift."
   },
   "howto": {
-    "de": "Du wählst drei Gutscheine, die andere Person löst einen ein.",
-    "en": "You pick three vouchers; the other person redeems one."
+    "de": "Drei Gutscheine wählen. Der andere löst einen ein.",
+    "en": "Pick three vouchers. The other redeems one."
   },
   "rule": {
-    "de": "Du wählst drei Gutscheine, die andere Person löst einen ein.",
-    "en": "You pick three vouchers; the other person redeems one."
+    "de": "Drei Gutscheine wählen. Der andere löst einen ein.",
+    "en": "Pick three vouchers. The other redeems one."
   },
   "seats": {
     "de": [
@@ -63,8 +63,8 @@
         "en": "Scratch card"
       },
       "rule": {
-        "de": "Wähl einen Preis und versteck ihn in einem von sechs Feldern. Der andere hat drei Versuche.",
-        "en": "Pick a prize and hide it in one of six fields. The other has three tries."
+        "de": "Preis in sechs Feldern verstecken. Drei Versuche.",
+        "en": "Hide a prize in six fields. Three tries."
       },
       "params": {
         "spiel": "rubbellos"

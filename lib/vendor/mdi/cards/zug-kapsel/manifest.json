@@ -14,12 +14,12 @@
     "en": "Opens only on that day."
   },
   "howto": {
-    "de": "Du wählst eine Vorhersage und einen Tag. Erst dann lässt sie sich öffnen, und die andere Person sagt, ob sie stimmt.",
-    "en": "You pick a prediction and a day. Only then can it be opened, and the other person says whether it came true."
+    "de": "Vorhersage und Tag wählen. Dann öffnen und prüfen.",
+    "en": "Pick a prediction and day. Open, then check."
   },
   "rule": {
-    "de": "Du wählst eine Vorhersage und einen Tag. Erst dann lässt sie sich öffnen, und die andere Person sagt, ob sie stimmt.",
-    "en": "You pick a prediction and a day. Only then can it be opened, and the other person says whether it came true."
+    "de": "Vorhersage und Tag wählen. Dann öffnen und prüfen.",
+    "en": "Pick a prediction and day. Open, then check."
   },
   "seats": {
     "de": [
@@ -64,8 +64,8 @@
         "en": "Mail to me in 30 days"
       },
       "rule": {
-        "de": "Schreib drei Vorhersagen über dein Leben und wähl einen Tag. Dann wird geprüft, was stimmte.",
-        "en": "Write three predictions about your life and pick a day. Then you check what came true."
+        "de": "Drei Vorhersagen über dich, ein Tag. Dann prüfen.",
+        "en": "Three predictions about you, one day. Then check."
       },
       "params": {
         "spiel": "post"

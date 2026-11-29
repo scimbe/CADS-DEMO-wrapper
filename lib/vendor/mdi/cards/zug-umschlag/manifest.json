@@ -14,12 +14,12 @@
     "en": "Three envelopes for someone you miss."
   },
   "howto": {
-    "de": "Du schreibst drei Briefe für drei Momente. Die andere Person öffnet den, der gerade passt.",
-    "en": "You write three notes for three moments. The other person opens the one that fits right now."
+    "de": "Drei Briefe für drei Momente. Passenden öffnen.",
+    "en": "Three notes for three moments. Open one."
   },
   "rule": {
-    "de": "Du schreibst drei Briefe für drei Momente. Die andere Person öffnet den, der gerade passt.",
-    "en": "You write three notes for three moments. The other person opens the one that fits right now."
+    "de": "Drei Briefe für drei Momente. Passenden öffnen.",
+    "en": "Three notes for three moments. Open one."
   },
   "seats": {
     "de": [
@@ -63,8 +63,8 @@
         "en": "Open it tomorrow"
       },
       "rule": {
-        "de": "Wähl einen aufmunternden Satz und in wie vielen Tagen er aufgehen darf. Vorher bleibt er zu.",
-        "en": "Pick an encouraging line and in how many days it may open. Until then it stays closed."
+        "de": "Aufmunternden Satz wählen. Er öffnet sich später.",
+        "en": "Pick an encouraging line. It opens later."
       },
       "params": {
         "spiel": "morgen"
@@ -80,8 +80,8 @@
         "en": "Happy Halloween"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, Karte schicken. Antworten ist freiwillig.",
+        "en": "Add a name, send. Replying is optional."
       },
       "params": {
         "spiel": "halloween"

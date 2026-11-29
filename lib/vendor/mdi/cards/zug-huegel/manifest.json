@@ -1,0 +1,296 @@
+{
+  "id": "zug-huegel",
+  "version": "1.0.0",
+  "sdk": "mdi-sdk/0.1",
+  "kind": "turn",
+  "mode": "turn",
+  "title": {
+    "de": "Drei Hügel",
+    "en": "Three hills"
+  },
+  "teaser": {
+    "de": "⛰️ Zehn Figuren, drei Hügel. Wer holt mehr?",
+    "en": "⛰️ Ten pieces, three hills. Who takes more?"
+  },
+  "howto": {
+    "de": "⛰️ Figuren geheim verteilen. Mehr holt den Hügel.",
+    "en": "⛰️ Place pieces secretly. More takes the hill."
+  },
+  "rule": {
+    "de": "⛰️ Figuren geheim verteilen. Mehr holt den Hügel.",
+    "en": "⛰️ Place pieces secretly. More takes the hill."
+  },
+  "seats": {
+    "de": [
+      "Spieler 1",
+      "Spieler 2"
+    ],
+    "en": [
+      "Player 1",
+      "Player 2"
+    ]
+  },
+  "roles": {
+    "de": [
+      "Du verteilst zuerst.",
+      "Du verteilst danach, ohne zu sehen."
+    ],
+    "en": [
+      "You place first.",
+      "You place next, without looking."
+    ]
+  },
+  "grip": "pause",
+  "dur": 90,
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "modes": [
+    "alone",
+    "link",
+    "live"
+  ],
+  "play": {
+    "default": "link",
+    "offer": [
+      "link",
+      "live",
+      "alone"
+    ]
+  },
+  "hidden": "none",
+  "uses": [],
+  "limits": {
+    "stepBudget": 64,
+    "stateBytes": 8192
+  },
+  "inputs": {
+    "type": "object",
+    "required": [
+      "t",
+      "seat"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "t": {
+        "enum": [
+          "ans"
+        ]
+      },
+      "seat": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "a": {}
+    }
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "spiel",
+      "title",
+      "accent",
+      "ki",
+      "fr"
+    ],
+    "properties": {
+      "spiel": {
+        "type": "string",
+        "enum": [
+          "fest",
+          "wachsen",
+          "wert"
+        ],
+        "default": "fest",
+        "x-field": "choice",
+        "x-label": {
+          "de": "Regel",
+          "en": "Rule"
+        },
+        "x-names": {
+          "fest": {
+            "de": "Immer drei Hügel",
+            "en": "Always three hills"
+          },
+          "wachsen": {
+            "de": "Jede Runde ein Hügel mehr",
+            "en": "One more hill each round"
+          },
+          "wert": {
+            "de": "Hügel mit Wert",
+            "en": "Hills with value"
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[^\\u0000-\\u001f\\u007f<>]*$",
+        "default": "",
+        "x-field": "text",
+        "x-model": true,
+        "x-label": {
+          "de": "Titel",
+          "en": "Title"
+        }
+      },
+      "accent": {
+        "type": "string",
+        "enum": [
+          "yellow",
+          "red",
+          "ink",
+          "paper"
+        ],
+        "default": "yellow",
+        "x-field": "color",
+        "x-label": {
+          "de": "Kartenfarbe",
+          "en": "Card colour"
+        }
+      },
+      "ki": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": false,
+        "required": [
+          "k",
+          "s",
+          "h"
+        ],
+        "properties": {
+          "k": {
+            "type": "string",
+            "const": "karte"
+          },
+          "s": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._~-]{8,200}$"
+          },
+          "h": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "o": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{22}$"
+          }
+        },
+        "default": null,
+        "x-field": "text",
+        "x-hidden": true,
+        "x-label": {
+          "de": "KI-Siegel",
+          "en": "AI seal"
+        }
+      },
+      "fr": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[A-Za-z0-9_-]{22}$",
+        "default": null,
+        "x-field": "text",
+        "x-hidden": true,
+        "x-label": {
+          "de": "Freie Karte",
+          "en": "Free card"
+        }
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "spiel",
+      "params": [
+        "spiel"
+      ],
+      "label": {
+        "de": "Regel",
+        "en": "Rule"
+      }
+    },
+    {
+      "id": "titel",
+      "params": [
+        "title"
+      ],
+      "label": {
+        "de": "Titel",
+        "en": "Title"
+      }
+    },
+    {
+      "id": "farbe",
+      "params": [
+        "accent"
+      ],
+      "label": {
+        "de": "Kartenfarbe",
+        "en": "Card colour"
+      }
+    }
+  ],
+  "family": "bluff",
+  "engine": "zug-z2:huegel",
+  "variants": [
+    {
+      "id": "huegel-wachsen",
+      "title": {
+        "de": "Wachsende Hügel",
+        "en": "Growing hills"
+      },
+      "teaser": {
+        "de": "⛰️ Jede Runde ein Hügel mehr.",
+        "en": "⛰️ One more hill each round."
+      },
+      "chip": {
+        "de": "⛰️+ wachsen",
+        "en": "⛰️+ growing"
+      },
+      "rule": {
+        "de": "Jede Runde ein Hügel mehr: 3, 4, 5.",
+        "en": "One more hill each round: 3, 4, 5."
+      },
+      "params": {
+        "spiel": "wachsen"
+      }
+    },
+    {
+      "id": "huegel-wert",
+      "title": {
+        "de": "Wertvolle Hügel",
+        "en": "Valuable hills"
+      },
+      "teaser": {
+        "de": "⭐ Hinten zählen die Hügel mehr.",
+        "en": "⭐ Later hills count more."
+      },
+      "chip": {
+        "de": "⭐ Wert",
+        "en": "⭐ value"
+      },
+      "rule": {
+        "de": "Hügel zählen 1, 2, 3 … mehr Hügel.",
+        "en": "Hills count 1, 2, 3 … more hills."
+      },
+      "params": {
+        "spiel": "wert"
+      }
+    }
+  ],
+  "thumb": {
+    "src": "shot",
+    "file": "thumb.webp",
+    "alt": {
+      "de": "Drei Hügel",
+      "en": "Three hills"
+    }
+  }
+}

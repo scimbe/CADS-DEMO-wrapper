@@ -13,12 +13,12 @@
     "en": "Thirty seconds of pure ad."
   },
   "howto": {
-    "de": "Drei Leute verkaufen je 30 Sekunden einen Stift. Dann wählt jeder, bei wem er kauft. Die meisten Stimmen gewinnen.",
-    "en": "Three people each sell a pen for 30 seconds. Then each picks who to buy from. Most votes win."
+    "de": "Drei verkaufen einen Stift. Die meisten Stimmen gewinnen.",
+    "en": "Three sell a pen. Most votes win."
   },
   "rule": {
-    "de": "Drei Leute verkaufen je 30 Sekunden einen Stift. Dann wählt jeder, bei wem er kauft. Die meisten Stimmen gewinnen.",
-    "en": "Three people each sell a pen for 30 seconds. Then each picks who to buy from. Most votes win."
+    "de": "Drei verkaufen einen Stift. Die meisten Stimmen gewinnen.",
+    "en": "Three sell a pen. Most votes win."
   },
   "seats": {
     "de": [

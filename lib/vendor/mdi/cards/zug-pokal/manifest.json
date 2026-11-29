@@ -13,12 +13,12 @@
     "en": "Stop blind at 10 s. Beat your friend."
   },
   "howto": {
-    "de": "Stopp eine unsichtbare Uhr bei genau 10 Sekunden, drei Versuche. Wer näher dran ist, holt den Pokal.",
-    "en": "Stop an invisible clock at exactly 10 seconds, three tries. Whoever is closer takes the cup."
+    "de": "Unsichtbare Uhr bei 10 Sekunden stoppen. Näher gewinnt.",
+    "en": "Stop a hidden clock at 10 seconds."
   },
   "rule": {
-    "de": "Stopp eine unsichtbare Uhr bei genau 10 Sekunden, drei Versuche. Wer näher dran ist, holt den Pokal.",
-    "en": "Stop an invisible clock at exactly 10 seconds, three tries. Whoever is closer takes the cup."
+    "de": "Unsichtbare Uhr bei 10 Sekunden stoppen. Näher gewinnt.",
+    "en": "Stop a hidden clock at 10 seconds."
   },
   "seats": {
     "de": [
@@ -247,8 +247,8 @@
         "en": "Count in your head. Tap when time's up."
       },
       "rule": {
-        "de": "Zähl im Kopf und tipp, wenn die Zeit um ist. Fünf Runden; am Ende siehst du, wie genau deine innere Uhr geht.",
-        "en": "Count in your head and tap when the time is up. Five rounds; at the end you see how exact your inner clock is."
+        "de": "Im Kopf zählen, rechtzeitig tippen. Fünf Runden.",
+        "en": "Count silently, tap in time. Five rounds."
       },
       "params": {
         "spiel": "uhr"

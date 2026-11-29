@@ -14,12 +14,12 @@
     "en": "Tap some dates, the group votes."
   },
   "howto": {
-    "de": "Du schlägst 2 bis 5 Termine vor. Bis zu 9 weitere stimmen im selben Link ab: Ja, Vielleicht, Nein.",
-    "en": "You suggest 2 to 5 dates. Up to 9 more vote in the same link: yes, maybe, no."
+    "de": "2 bis 5 Termine vorschlagen. Alle stimmen ab.",
+    "en": "Suggest 2 to 5 dates. Everyone votes."
   },
   "rule": {
-    "de": "Du schlägst 2 bis 5 Termine vor. Bis zu 9 weitere stimmen im selben Link ab: Ja, Vielleicht, Nein.",
-    "en": "You suggest 2 to 5 dates. Up to 9 more vote in the same link: yes, maybe, no."
+    "de": "2 bis 5 Termine vorschlagen. Alle stimmen ab.",
+    "en": "Suggest 2 to 5 dates. Everyone votes."
   },
   "seats": {
     "de": [

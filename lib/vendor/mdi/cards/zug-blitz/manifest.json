@@ -13,12 +13,12 @@
     "en": "One letter, no excuses."
   },
   "howto": {
-    "de": "Sechs Wörter mit demselben Anfangsbuchstaben, einmal je Kategorie. Es zählt nur, was der andere nicht auch hat.",
-    "en": "Six words with the same first letter, one per category. Only words the other does not also have count."
+    "de": "Sechs Wörter, ein Anfangsbuchstabe. Nur eigene zählen.",
+    "en": "Six words, one first letter. Only unique count."
   },
   "rule": {
-    "de": "Sechs Wörter mit demselben Anfangsbuchstaben, einmal je Kategorie. Es zählt nur, was der andere nicht auch hat.",
-    "en": "Six words with the same first letter, one per category. Only words the other does not also have count."
+    "de": "Sechs Wörter, ein Anfangsbuchstabe. Nur eigene zählen.",
+    "en": "Six words, one first letter. Only unique count."
   },
   "seats": {
     "de": [

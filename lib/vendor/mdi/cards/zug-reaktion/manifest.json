@@ -13,12 +13,12 @@
     "en": "Tap only on the star. Other shape: +0.5 s"
   },
   "howto": {
-    "de": "Tipp nur beim Stern, so schnell du kannst. Andere Figur kostet eine halbe Sekunde. Wer schneller ist, gewinnt.",
-    "en": "Tap only on the star, as fast as you can. Any other figure costs half a second. The faster one wins."
+    "de": "Nur beim Stern tippen, so schnell du kannst.",
+    "en": "Tap only the star, as fast as possible."
   },
   "rule": {
-    "de": "Tipp nur beim Stern, so schnell du kannst. Andere Figur kostet eine halbe Sekunde. Wer schneller ist, gewinnt.",
-    "en": "Tap only on the star, as fast as you can. Any other figure costs half a second. The faster one wins."
+    "de": "Nur beim Stern tippen, so schnell du kannst.",
+    "en": "Tap only the star, as fast as possible."
   },
   "seats": {
     "de": [
