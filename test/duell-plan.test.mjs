@@ -181,7 +181,7 @@ test('Ablauf: jedes angemeldete Konto baut aus dem Freikontingent; 2. Bau gleich
   assert.equal((await s.order(P)).status, 202, 'free again, the next build may start');
 });
 
-test('API: GET /api/duell/plan und /plan/auftraege nur angemeldet, nur eigene Auftraege, Pläne nur mit Preis', async () => {
+test('API: GET /api/duell/plan und /plan/auftraege nur angemeldet, nur eigene Auftraege, Plaene nur mit Preis und Anbieter', async () => {
   const s = full({ env: { DUELL_PLAN_PREISE: 'plus:499:EUR' } });
   const PA = { account: true, acct: A, mail: 'a@example.org' }, PB = { account: true, acct: B2, mail: 'b@example.org' };
   await s.order(PA);
@@ -201,7 +201,9 @@ test('API: GET /api/duell/plan und /plan/auftraege nur angemeldet, nur eigene Au
     assert.deepEqual(Object.keys(v).sort(), ['gleichzeitig', 'guthaben', 'gutschein', 'heute', 'karten', 'kauf', 'kontingent', 'plaene', 'plan']);
     assert.deepEqual(v.kontingent, { art: 'frei', gesamt: 2, verbraucht: 1, rest: 1, periode: 'immer' });
     assert.deepEqual(v.gleichzeitig, { laufend: 1, max: 1 });
-    assert.deepEqual(v.plaene.map((p) => p.id), ['plus'], 'familie has no price: not shown');
+    assert.deepEqual(v.plaene, [], 'a price alone is no offer: no provider, no terms, no withdrawal info');
+    const sell = createPlan({ env: { DUELL_PLAN_PREISE: 'plus:499:EUR' }, zahlung: { status: () => 'verfuegbar' }, file: '', log: () => {} });
+    assert.deepEqual(sell.sicht(A).plaene.map((p) => p.id), ['plus'], 'with a provider: only plans with a price (familie has none)');
     assert.equal(v.kauf, 'nicht-verfuegbar');
     const l = await (await fetch(base + '/api/duell/plan/auftraege')).json();
     assert.equal(l.auftraege.length, 1);
