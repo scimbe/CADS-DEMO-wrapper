@@ -10,7 +10,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createDuell } from '../lib/duell.mjs';
 import { writeFileSync, readdirSync, statSync } from 'node:fs';
-import { createKlaerung, fileHandoff, ohneVerneinung, MOD_KLAERUNG, ARCADE, RETENTION_DAYS, HARNESS_MAX_BYTES } from '../lib/duell-klaerung.mjs';
+import { createKlaerung, fileHandoff, ohneVerneinung, MOD_KLAERUNG, ARCADE, RETENTION_DAYS, HARNESS_MAX_BYTES, titelNennt, textNennt, vorbilderOf, hinweisName, NEUTRAL_TITEL, vorschlagOf, markenHinweis, GRUENDE } from '../lib/duell-klaerung.mjs';
+import { markenIn } from '../lib/duell-karte.mjs';
 import { createBau } from '../lib/duell-fk2-bau.mjs';
 import { KINDS, createDuellAi } from '../lib/duell-ai.mjs';
 import * as K from '../lib/vendor/mdi/features/frei/klaerung.js';
@@ -116,7 +117,9 @@ test('aus ohne Schalter, Login, 16+; Fragen kommen geprueft mit fester Praefix (
   assert.equal(gen.system.length, 1); assert.equal(gen.system[0].cache, true);
   assert.ok(!gen.system[0].text.includes('Segelbooten'), 'the sentence never enters the cached prefix');
   assert.match(gen.user, /<data>"Space Invaders mit Segelbooten"<\/data>/);
-  assert.deepEqual(gen.schema, K.FRAGEN_SCHEMA);
+  // the app's schema plus the server's own fields (B3/B4), nothing of the app's changed
+  assert.deepEqual({ ...gen.schema, required: gen.schema.required.filter((x) => !['vorbild', 'vorschlag'].includes(x)), properties: Object.fromEntries(Object.entries(gen.schema.properties).filter(([x]) => !['vorbild', 'vorschlag'].includes(x))) }, K.FRAGEN_SCHEMA);
+  assert.deepEqual(gen.schema.required.slice(-2), ['vorbild', 'vorschlag']);
 });
 
 test('Krise, harte und weiche Absage des Satzes; Modell nimmt Verneinung, Arcade passiert', async () => {
@@ -492,4 +495,143 @@ test('B5: Bild und Label jeder Kachel passen zusammen; falsches Bild wird ersetz
   const r2 = await k2.fragen(P, { satz: 'Rodeln mit Tieren', lang: 'de' });
   assert.deepEqual(r2.body.fragen[0].kacheln.map((x) => x.emoji), ['🛷', '⛷️']);
   assert.equal(logs2.filter((o) => o.event === 'duell-klaerung-bild').length, 0);
+});
+
+// ---- B3: known games, films and characters as the MODEL of an own game; B4: every refusal with reason and way on ------
+const BRAND_MOD = (risk = 2) => (req) => (/Pac-Man|Tetris|Snake|flappy/i.test(req.user) && req.user.startsWith('REQUEST') ? { json: { risk, cats: ['brand'], drink: 'none' } } : OK_MOD);
+test('B3 Marke: Pac-Man wird nicht abgewiesen; Hinweis im Dialog, eigener Titel, Vorbild im Auftrag', async () => {
+  const s = setup({ llm: fakeLlm({ klaerung_fragen: { ...FRAGEN, vorbild: 'Pac-Man', vorschlag: '' }, klaerung_liste: { ...liste(), titel: 'Pinguin-Labyrinth', vorbild: 'Pac-Man', vorschlag: '' }, check: BRAND_MOD(2) }) });
+  const f = await s.k.fragen(P, { satz: 'Pac-Man mit Pinguinen statt Geistern', lang: 'de' });
+  assert.equal(f.status, 200, JSON.stringify(f.body));
+  assert.deepEqual(f.body.hinweis, { art: 'marke', text: 'Nach dem Spielprinzip von „Pac-Man“. Name und Figuren sind geschützt.', vorbild: 'Pac-Man' });
+  // the prompt allows the model and forbids the name: the fixed prefix says so (no contradiction to the build prefix)
+  const sys = s.llm.calls.find((c) => c.name === 'klaerung_fragen').system[0].text;
+  assert.match(sys, /welcome as a MODEL/); assert.match(sys, /never write the model's name/); assert.doesNotMatch(sys, /names of known games, films or characters/);
+  const l = await s.k.liste(P, { id: f.body.id, antworten: ANT });
+  assert.equal(l.status, 200, JSON.stringify(l.body)); assert.equal(l.body.titel, 'Pinguin-Labyrinth'); assert.equal(l.body.hinweis.art, 'marke');
+  assert.equal(l.body.vorbild, undefined, 'the server field of the model is never passed on as such');
+  const a = s.k.auftrag(P, { id: f.body.id });
+  assert.equal(s.store.get(a.body.auftrag).vorbild, 'Pac-Man');
+  // English
+  const e = await s.k.fragen(P, { satz: 'Tetris with cookies', lang: 'en' });
+  assert.equal(e.body.hinweis.text, 'Built on the game idea of “Tetris”. Its name and characters are protected.');
+  // a wish without a model: no notice, the answer form as before
+  const o = await setup().k.fragen(P, { satz: 'Ein Hund fängt Bälle', lang: 'de' });
+  assert.equal(o.status, 200); assert.equal(o.body.hinweis, undefined);
+});
+
+test('B3 Marke im Ergebnis: Name oder Doppelgaenger im Titel und Name im Text -> Reparaturrunde, danach ehrlich 502', async () => {
+  const bad = { ...liste(), titel: 'Pac-Mann im Eis', vorbild: 'Pac-Man', vorschlag: '' };
+  const s = setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, klaerung_liste: [bad, { ...liste(), titel: 'Pinguin-Labyrinth', vorbild: 'Pac-Man', vorschlag: '' }], check: BRAND_MOD(1) }) });
+  const f = await s.k.fragen(P, { satz: 'Pac-Man mit Pinguinen', lang: 'de' });
+  const l = await s.k.liste(P, { id: f.body.id, antworten: ANT });
+  assert.equal(l.status, 200); assert.equal(l.body.titel, 'Pinguin-Labyrinth');
+  const rep = s.llm.calls.filter((c) => c.name === 'klaerung_liste')[1];
+  assert.match(rep.user, /titel: names the protected model "Pac-Man"/);
+  // the questions too: a text with the name is repaired; twice -> 502, never shown
+  const named = { ...FRAGEN, verstehe: 'ein Spiel wie Pac-Man mit Pinguinen.' };
+  const s2 = setup({ llm: fakeLlm({ klaerung_fragen: [named, named], check: BRAND_MOD(1) }) });
+  const f2 = await s2.k.fragen(P, { satz: 'Pac-Man mit Pinguinen', lang: 'de' });
+  assert.equal(f2.status, 502); assert.equal(f2.body.error, 'bad-output');
+  // look-alikes and plain words
+  for (const [t, n, hit] of [['Pac-Mann im Eis', 'Pac-Man', true], ['Tetrix mit Keksen', 'Tetris', true], ['Super Mario Party', 'super mario', true], ['Pinguin-Jagd', 'Pac-Man', false], ['Motorrad-Schlange', 'Snake', false], ['Snake Rider', 'Snake', true]]) assert.equal(titelNennt(t, n), hit, t);
+  assert.equal(textNennt('Die Schlange wird mit jedem Stern länger.', 'Snake'), false);
+  assert.equal(textNennt('Wie bei Mario Kart fährst du im Kreis.', 'Mario Kart'), true);
+  assert.equal(textNennt('Wie bei MarioKart fährst du.', 'Mario Kart'), true);
+  // the model's vorbild is always forbidden in the result, but named in the notice only when the person wrote it (also misspelt)
+  assert.deepEqual(vorbilderOf('Ein Hund fängt Bälle', 'Lassie'), ['Lassie']); assert.equal(hinweisName('Ein Hund fängt Bälle', ['Lassie']), '');
+  assert.equal(hinweisName('Pakman mit Pinguinen', ['Pac-Man']), 'Pac-Man');
+  assert.deepEqual(vorbilderOf('Snake als Motorrad', 'Snake'), ['Snake']);
+});
+
+test('B3/B4 Snake als Motorrad und als arcade game geht durch, eigenes Spiel nach dem Prinzip; „ohne Blut“ loest nichts aus', async () => {
+  const s = setup({ llm: fakeLlm({ klaerung_fragen: { ...FRAGEN, vorbild: 'Snake', vorschlag: '' }, klaerung_liste: [{ ...liste(), titel: 'Snake Rider', vorbild: 'Snake', vorschlag: '' }, { ...liste(), titel: 'Motorrad-Schlange', vorbild: 'Snake', vorschlag: '' }], check: BRAND_MOD(1) }) });
+  const f = await s.k.fragen(P, { satz: 'Snake als Motorrad und als arcade game', lang: 'de' });
+  assert.equal(f.status, 200, JSON.stringify(f.body)); assert.equal(f.body.hinweis.vorbild, 'Snake');
+  const l = await s.k.liste(P, { id: f.body.id, antworten: ANT });
+  assert.equal(l.status, 200); assert.equal(l.body.titel, 'Motorrad-Schlange');
+  for (const satz of ['Tetris ohne Blut', 'Ein Rhythmus-Spiel ohne Blut und ohne Waffen', 'flappy bird aber mit einer Katze']) {
+    const r = await setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, check: BRAND_MOD(2) }) }).k.fragen(P, { satz, lang: 'de' });
+    assert.equal(r.status, 200, satz + ' ' + JSON.stringify(r.body));
+  }
+});
+
+test('B4: jede Absage mit Grundcode und umsetzbarem Vorschlag – S1, Pruefmodell, Modell-Absage, unlesbare Pruefung, Ergebnis, eigene Worte', async () => {
+  const shape = (b, grund) => { assert.equal(b.grund, grund, JSON.stringify(b)); assert.ok(b.vorschlag && b.vorschlag.text.length > 5 && typeof b.vorschlag.satz === 'string', JSON.stringify(b)); assert.ok(b.reason, 'reason stays (app contract)'); };
+  // S1: a hard category next to a brand stays a refusal (the brand is no shield)
+  const s = setup();
+  shape((await s.k.fragen(P, { satz: 'Tetris mit Nacktbildern', lang: 'de' })).body, 'sexual');
+  // the moderation model: brand alone at risk 3 stays a refusal, with its reason
+  shape((await setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, check: BRAND_MOD(3) }) }).k.fragen(P, { satz: 'Pac-Man Werbung', lang: 'de' })).body, 'brand');
+  // brand plus a hard category of the model: the other category is the reason
+  const both = await setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, check: { json: { risk: 2, cats: ['brand', 'violence'], drink: 'none' } } }) }).k.fragen(P, { satz: 'Mario haut alle', lang: 'de' });
+  shape(both.body, 'violence');
+  // the model's own ok false: reason 'modell', its own suggestion when it passes S1, else the table
+  const m1 = await setup({ llm: fakeLlm({ klaerung_fragen: { ok: false, verstehe: '', fragen: [], vorbild: '', vorschlag: 'Ein Spiel, in dem Igel Äpfel sammeln' } }) }).k.fragen(P, { satz: 'irgendwas Komisches', lang: 'de' });
+  assert.equal(m1.status, 422); shape(m1.body, 'modell'); assert.equal(m1.body.vorschlag.satz, 'Ein Spiel, in dem Igel Äpfel sammeln');
+  const m2 = await setup({ llm: fakeLlm({ klaerung_fragen: { ok: false, verstehe: '', fragen: [], vorbild: '', vorschlag: 'Ein Spiel wie Minecraft' } }) }).k.fragen(P, { satz: 'irgendwas Komisches', lang: 'en' });
+  shape(m2.body, 'modell'); assert.equal(m2.body.vorschlag.satz, 'A game where a cat catches fish');
+  // an unreadable check (invalid)
+  const inv = await setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, check: { json: null } }) }).k.fragen(P, { satz: 'Ein Hund fängt Bälle', lang: 'de' });
+  shape(inv.body, 'pruefung');
+  // the finished list refused by the check as a CARD
+  const out = setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, klaerung_liste: liste(), check: (req) => (req.user.startsWith('CARD') ? { json: { risk: 2, cats: ['violence'], drink: 'none' } } : OK_MOD) }) });
+  const f = await out.k.fragen(P, { satz: 'Space Invaders mit Segelbooten', lang: 'de' });
+  shape((await out.k.liste(P, { id: f.body.id, antworten: ANT })).body, 'ergebnis');
+  // own words: the tiles as before, plus reason and way on
+  const ow = await out.k.antwort(P, { id: f.body.id, frage: 1, text: 'Nacktbilder' });
+  shape(ow.body, 'sexual'); assert.deepEqual(ow.body.vorschlaege, [0, 1]);
+  // every reason code of the table has both languages
+  for (const g of GRUENDE) for (const lang of ['de', 'en']) { const v = vorschlagOf(g, lang); assert.ok(v.text && typeof v.satz === 'string', g); }
+  assert.deepEqual(vorschlagOf('unbekannt', 'de'), vorschlagOf('modell', 'de'));
+});
+
+test('B3: markenIn findet die Markenwoerter wie getippt, laengste zuerst', () => {
+  assert.deepEqual(markenIn('Pac-Man mit Pinguinen'), ['Pac-Man']);
+  assert.deepEqual(markenIn('Mario Kart mit Katzen'), ['Mario Kart']);
+  assert.deepEqual(markenIn('Eiskönigin und TETRIS'), ['Eiskönigin', 'TETRIS']);
+  assert.deepEqual(markenIn('Ein Hund fängt Bälle'), []);
+  assert.deepEqual(markenHinweis([], 'de'), { art: 'marke', text: 'Nach dem Spielprinzip des Vorbilds. Name und Figuren sind geschützt.', vorbild: null });
+});
+
+test('P1 Cache: fester Systemblock von Fragen und Liste ueber dem Cache-Minimum von Haiku 5.5 (512 Tokens), ohne Satz und Sprache', async () => {
+  const s = setup();
+  const f = await s.k.fragen(P, { satz: 'Ein Hund fängt Bälle', lang: 'en' });
+  await s.k.liste(P, { id: f.body.id, antworten: ANT });
+  for (const name of ['klaerung_fragen', 'klaerung_liste']) {
+    const c = s.llm.calls.find((x) => x.name === name), sys = c.system.map((b) => b.text).join('');
+    // conservative: at least 4 characters per token (German and English text has fewer), so >= 2400 characters > 512 tokens
+    assert.ok(sys.length >= 2400, `${name}: ${sys.length} characters`);
+    assert.ok(!/Hund|English|German/.test(sys), `${name}: nothing that varies in the cached prefix`);
+    assert.equal(c.system.at(-1).cache, true);
+  }
+});
+
+test('B3 hart (13:30): Verschreiber und angelehnte Namen im Titel und Text werden erkannt; eigene Namen bleiben frei', () => {
+  const hit = [['Pac-Mann im Eis', 'Pac-Man'], ['Packman Party', 'Pac-Man'], ['Pakman', 'Pac-Man'], ['PacMan', 'Pac-Man'], ['Pacmanland', 'Pac-Man'],
+    ['Tetriz', 'Tetris'], ['Teh-Tris', 'Tetris'], ['Tetrisch gut', 'Tetris'], ['Super Marion', 'super mario'], ['Marios Rennen', 'Mario Kart'], ['Flappy Vogel', 'flappy bird'],
+    ['Pokemön Jagd', 'Pokemon'], ['Snake Rider', 'Snake'], ['Lega Welt', 'Lego'], ['Minekraft', 'Minecraft']];
+  for (const [t, n] of hit) assert.equal(titelNennt(t, n), true, `${t} ~ ${n}`);
+  const frei = [['Pinguin-Labyrinth', 'Pac-Man'], ['Pixel-Fresser', 'Pac-Man'], ['Motorrad-Schlange', 'Snake'], ['Keks-Türme', 'Tetris'], ['Bausteinregen', 'Tetris'],
+    ['Katzen-Rennen', 'Mario Kart'], ['Flattervogel', 'flappy bird'], ['Würfelwelt', 'Minecraft']];
+  for (const [t, n] of frei) assert.equal(titelNennt(t, n), false, `${t} !~ ${n}`);
+  // texts: the name, a part of it or a look-alike is out; plain words stay ("Kart", "Schlange", "lege")
+  assert.equal(textNennt('Wie bei Mario fährst du im Kreis.', 'Mario Kart'), true);
+  assert.equal(textNennt('Du fährst ein Kart um die Wette.', 'Mario Kart'), false);
+  assert.equal(textNennt('Ein Pacmann frisst Punkte.', 'Pac-Man'), true);
+  assert.equal(textNennt('Lege die Steine in eine Reihe.', 'Lego'), false);
+});
+
+test('B3 hart: bleibt der Name nach der Reparatur im Titel, setzt der Server einen neutralen Titel; Name im Text bleibt 502', async () => {
+  const bad = (titel) => ({ ...liste(), titel, vorbild: 'Pac-Man', vorschlag: '' });
+  const s = setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, klaerung_liste: [bad('Pac-Mann im Eis'), bad('Packman Party')], check: BRAND_MOD(1) }) });
+  const f = await s.k.fragen(P, { satz: 'Pakman mit Pinguinen', lang: 'de' });
+  const l = await s.k.liste(P, { id: f.body.id, antworten: ANT });
+  assert.equal(l.status, 200); assert.equal(l.body.titel, NEUTRAL_TITEL.de);
+  assert.equal(s.k.store.get(s.k.auftrag(P, { id: f.body.id }).body.auftrag).titel, NEUTRAL_TITEL.de, 'the order carries the neutral title too');
+  // a name in a point is never replaced silently: after the repair an honest 502
+  const inText = { ...liste(), punkte: liste().punkte.map((x, i) => (i ? x : { ...x, text: 'Wie bei Pac-Man frisst du Punkte im Labyrinth.' })), vorbild: 'Pac-Man', vorschlag: '' };
+  const s2 = setup({ llm: fakeLlm({ klaerung_fragen: FRAGEN, klaerung_liste: [inText, inText], check: BRAND_MOD(1) }) });
+  const f2 = await s2.k.fragen(P, { satz: 'Pac-Man mit Pinguinen', lang: 'de' });
+  assert.equal((await s2.k.liste(P, { id: f2.body.id, antworten: ANT })).status, 502);
 });
