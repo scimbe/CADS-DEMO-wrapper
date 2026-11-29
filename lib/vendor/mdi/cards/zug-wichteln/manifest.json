@@ -14,12 +14,12 @@
     "en": "Secret Santa for the group, no paper slips."
   },
   "howto": {
-    "de": "Du trägst mindestens drei Namen ein. Jede Person öffnet den Link, tippt ihren Namen und sieht nur ihren Zettel.",
-    "en": "You enter at least three names. Everyone opens the link, taps their name and sees only their own slip."
+    "de": "Mindestens drei Namen. Jeder sieht nur seinen Zettel.",
+    "en": "Three names or more. Each sees one slip."
   },
   "rule": {
-    "de": "Du trägst mindestens drei Namen ein. Jede Person öffnet den Link, tippt ihren Namen und sieht nur ihren Zettel.",
-    "en": "You enter at least three names. Everyone opens the link, taps their name and sees only their own slip."
+    "de": "Mindestens drei Namen. Jeder sieht nur seinen Zettel.",
+    "en": "Three names or more. Each sees one slip."
   },
   "seats": {
     "de": [

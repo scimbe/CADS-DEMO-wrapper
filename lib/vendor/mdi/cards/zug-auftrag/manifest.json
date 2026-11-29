@@ -13,12 +13,12 @@
     "en": "Swap blind, done by tomorrow."
   },
   "howto": {
-    "de": "Such eine Aufgabe für den anderen aus. Er sucht eine für dich aus. Dann erfüllt ihr sie.",
-    "en": "Pick a task for the other. They pick one for you. Then you both do it."
+    "de": "Gegenseitig eine Aufgabe aussuchen, dann erfüllen.",
+    "en": "Pick each other a task, then do it."
   },
   "rule": {
-    "de": "Such eine Aufgabe für den anderen aus. Er sucht eine für dich aus. Dann erfüllt ihr sie.",
-    "en": "Pick a task for the other. They pick one for you. Then you both do it."
+    "de": "Gegenseitig eine Aufgabe aussuchen, dann erfüllen.",
+    "en": "Pick each other a task, then do it."
   },
   "seats": {
     "de": [
@@ -247,8 +247,8 @@
         "en": "Four small dares to choose from."
       },
       "rule": {
-        "de": "Such dem anderen eine kleine Mutprobe aus. Er sucht eine für dich aus. Dann traut ihr euch.",
-        "en": "Pick a small dare for the other. They pick one for you. Then you both go for it."
+        "de": "Gegenseitig eine Mutprobe aussuchen, dann trauen.",
+        "en": "Pick each other a dare, then do it."
       },
       "params": {
         "spiel": "mut"

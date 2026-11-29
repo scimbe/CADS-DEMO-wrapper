@@ -13,12 +13,12 @@
     "en": "100 coins, secret bids. Who gets what?"
   },
   "howto": {
-    "de": "Verteil 100 Münzen auf fünf Dinge. Wer mehr bietet, bekommt es. Wer mehr Wert sammelt, gewinnt.",
-    "en": "Spread 100 coins over five things. The higher bid gets it. Whoever collects more value wins."
+    "de": "100 Münzen auf fünf Dinge. Mehr Wert gewinnt.",
+    "en": "100 coins on five things. More value wins."
   },
   "rule": {
-    "de": "Verteil 100 Münzen auf fünf Dinge. Wer mehr bietet, bekommt es. Wer mehr Wert sammelt, gewinnt.",
-    "en": "Spread 100 coins over five things. The higher bid gets it. Whoever collects more value wins."
+    "de": "100 Münzen auf fünf Dinge. Mehr Wert gewinnt.",
+    "en": "100 coins on five things. More value wins."
   },
   "seats": {
     "de": [
@@ -164,8 +164,8 @@
         "x-field": "text",
         "x-model": true,
         "x-label": {
-          "de": "Was wird geteilt? (Zehn Kekse)",
-          "en": "What is shared? (Ten cookies)"
+          "de": "Was wird geteilt?",
+          "en": "What is shared?"
         }
       },
       "accent": {
@@ -281,8 +281,8 @@
         "en": "Split fairly or nobody gets any."
       },
       "rule": {
-        "de": "Du teilst zehn: Wie viele gibst du ab? Der andere sagt, ab wie viel er annimmt. Darunter bekommt keiner etwas.",
-        "en": "You split ten: how many do you give away? The other says from how many they accept. Below that nobody gets anything."
+        "de": "Teil zehn. Zu wenig? Dann kriegt keiner was.",
+        "en": "Split ten. Too little? Then nobody gets any."
       },
       "params": {
         "spiel": "deal"
@@ -299,8 +299,8 @@
         "en": "Split the project, no moaning."
       },
       "rule": {
-        "de": "Verteil 10 Punkte auf die Aufgaben, die du am liebsten machst. Wer mehr setzt, bekommt die Aufgabe.",
-        "en": "Spread 10 points over the tasks you like best. The higher bid gets the task."
+        "de": "10 Punkte auf Aufgaben. Höheres Gebot bekommt sie.",
+        "en": "10 points on tasks. Higher bid gets it."
       },
       "params": {
         "spiel": "teilen"
@@ -317,8 +317,8 @@
         "en": "Bid until it gets silly."
       },
       "rule": {
-        "de": "Leg geheim fest, bis wie viel du für eine linke Socke mitbietest. Wer höher geht, bekommt sie.",
-        "en": "Secretly set how far you bid for a left sock. Whoever goes higher gets it."
+        "de": "Geheim bieten für eine Socke. Höher gewinnt.",
+        "en": "Bid secretly for a sock. Higher wins."
       },
       "params": {
         "spiel": "socke"
@@ -335,8 +335,8 @@
         "en": "The price drops. First tap buys."
       },
       "rule": {
-        "de": "Der Preis fällt. Tipp, wenn er dir reicht. Wer mehr Gewinn macht, gewinnt.",
-        "en": "The price drops. Tap when it is low enough. More profit wins."
+        "de": "Der Preis fällt. Tipp rechtzeitig. Mehr Gewinn siegt.",
+        "en": "Price drops. Tap in time. More profit wins."
       },
       "params": {
         "spiel": "fallpreis"

@@ -14,12 +14,12 @@
     "en": "One card goes round the crew."
   },
   "howto": {
-    "de": "Jede Person wählt einen Satzanfang, schreibt ihr Ende und ihren Namen und schickt die Karte weiter.",
-    "en": "Everyone picks a start, writes their ending and name, and passes the card on."
+    "de": "Satz anfangen, beenden, unterschreiben, weiterschicken.",
+    "en": "Pick a start, finish it, sign, pass on."
   },
   "rule": {
-    "de": "Jede Person wählt einen Satzanfang, schreibt ihr Ende und ihren Namen und schickt die Karte weiter.",
-    "en": "Everyone picks a start, writes their ending and name, and passes the card on."
+    "de": "Satz anfangen, beenden, unterschreiben, weiterschicken.",
+    "en": "Pick a start, finish it, sign, pass on."
   },
   "seats": {
     "de": [
@@ -67,8 +67,8 @@
         "en": "Blow out the candles"
       },
       "rule": {
-        "de": "Schreib einen Satz hinter die Kerzen. Die andere Person pustet sie aus und liest ihn.",
-        "en": "Write a line behind the candles. The other person blows them out and reads it."
+        "de": "Satz hinter Kerzen. Auspusten, dann lesen.",
+        "en": "A line behind candles. Blow, then read."
       },
       "params": {
         "spiel": "kerzen"

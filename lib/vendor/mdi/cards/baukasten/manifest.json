@@ -13,8 +13,8 @@
     "en": "A game made from one sentence."
   },
   "howto": {
-    "de": "Das Ziel steht oben. Tippen, Ziehen oder Pfeiltasten steuern.",
-    "en": "The goal is shown on top. Tap, drag or use the arrow keys."
+    "de": "Das Ziel steht oben. Tippen oder ziehen.",
+    "en": "The goal is on top. Tap or drag."
   },
   "family": "frei",
   "shelf": false,

@@ -14,12 +14,12 @@
     "en": "Help to start after a fight."
   },
   "howto": {
-    "de": "Drei Fragen, ein Satz zum Kopieren. Oder eine fertige Karte „Tut mir leid“ per Link.",
-    "en": "Three questions, one line to copy. Or a ready \"I'm sorry\" card by link."
+    "de": "Drei Fragen, ein Satz. Oder eine fertige Karte.",
+    "en": "Three questions, one line. Or a ready card."
   },
   "rule": {
-    "de": "Drei Fragen, ein Satz zum Kopieren. Oder eine fertige Karte „Tut mir leid“ per Link.",
-    "en": "Three questions, one line to copy. Or a ready \"I'm sorry\" card by link."
+    "de": "Drei Fragen, ein Satz. Oder eine fertige Karte.",
+    "en": "Three questions, one line. Or a ready card."
   },
   "seats": {
     "de": [
@@ -63,8 +63,8 @@
         "en": "I'm sorry"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Namen dazuschreiben, wenn du magst, und schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-sorry"

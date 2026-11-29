@@ -252,7 +252,7 @@
         "x-field": "list",
         "x-label": {
           "de": "Sticker (bis 6)",
-          "en": "Stickers (up to 6)"
+          "en": "Stickers (max 6)"
         }
       },
       "seal": {

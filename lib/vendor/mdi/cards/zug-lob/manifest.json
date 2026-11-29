@@ -4,6 +4,7 @@
   "sdk": "mdi-sdk/0.1",
   "kind": "turn",
   "mode": "turn",
+  "engine": "zug-z2:lob",
   "title": {
     "de": "Was ich an dir sehe",
     "en": "What I see in you"
@@ -13,12 +14,12 @@
     "en": "Pick 3 words for me. Then compare."
   },
   "howto": {
-    "de": "Jeder wählt drei Wörter für sich und drei für den anderen. Am Ende seht ihr, wo ihr euch gleich seht.",
-    "en": "Each of you picks three words for yourself and three for the other. At the end you see where you agree."
+    "de": "Drei Wörter für dich, drei für mich. Vergleichen.",
+    "en": "Three words for you, three for me. Compare."
   },
   "rule": {
-    "de": "Jeder wählt drei Wörter für sich und drei für den anderen. Am Ende seht ihr, wo ihr euch gleich seht.",
-    "en": "Each of you picks three words for yourself and three for the other. At the end you see where you agree."
+    "de": "Drei Wörter für dich, drei für mich. Vergleichen.",
+    "en": "Three words for you, three for me. Compare."
   },
   "seats": {
     "de": [

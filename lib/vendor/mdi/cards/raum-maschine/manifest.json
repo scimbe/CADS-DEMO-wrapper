@@ -13,12 +13,12 @@
     "en": "Three people, one fake row."
   },
   "howto": {
-    "de": "Drei von euch beantworten sechs Fragen. Das Handy baut eine vierte Antwortreihe. Findet die Maschine.",
-    "en": "Three of you answer six questions. The phone builds a fourth row of answers. Find the machine."
+    "de": "Drei antworten, Handy fälscht eine Reihe. Findet sie.",
+    "en": "Three answer, phone fakes a row. Find it."
   },
   "rule": {
-    "de": "Drei von euch beantworten sechs Fragen. Das Handy baut eine vierte Antwortreihe. Findet die Maschine.",
-    "en": "Three of you answer six questions. The phone builds a fourth row of answers. Find the machine."
+    "de": "Drei antworten, Handy fälscht eine Reihe. Findet sie.",
+    "en": "Three answer, phone fakes a row. Find it."
   },
   "seats": {
     "de": [

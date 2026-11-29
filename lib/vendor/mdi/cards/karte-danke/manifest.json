@@ -14,12 +14,12 @@
     "en": "With a reason. To keep."
   },
   "howto": {
-    "de": "Du schreibst, wofür du dankst, und schickst es. Oder du wählst eine fertige Karte mit einem warmen Satz.",
-    "en": "You write what you thank them for and send it. Or you pick a ready card with a warm line."
+    "de": "Schreib, wofür du dankst, oder wähl eine Karte.",
+    "en": "Write your thanks, or pick a ready card."
   },
   "rule": {
-    "de": "Du schreibst, wofür du dankst, und schickst es. Oder du wählst eine fertige Karte mit einem warmen Satz.",
-    "en": "You write what you thank them for and send it. Or you pick a ready card with a warm line."
+    "de": "Schreib, wofür du dankst, oder wähl eine Karte.",
+    "en": "Write your thanks, or pick a ready card."
   },
   "seats": {
     "de": [
@@ -63,8 +63,8 @@
         "en": "Certificate for nothing"
       },
       "rule": {
-        "de": "Wähl, wofür es die Urkunde gibt, und bewerte Stil, Ausdauer und Drama. Daraus wird Blech, Bronze, Silber oder Gold.",
-        "en": "Pick what the certificate is for and rate style, stamina and drama. That makes tin, bronze, silver or gold."
+        "de": "Grund wählen, bewerten: Blech bis Gold.",
+        "en": "Pick a reason, rate it: tin to gold."
       },
       "params": {
         "spiel": "urkunde"
@@ -83,8 +83,8 @@
         "en": "Award for nothing"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "karte-lob"
@@ -100,8 +100,8 @@
         "en": "You are awesome"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-toll"
@@ -117,8 +117,8 @@
         "en": "So glad you exist"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-danke"
@@ -134,8 +134,8 @@
         "en": "You did great"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-super"
@@ -151,8 +151,8 @@
         "en": "Thinking of you"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-denke"
@@ -168,8 +168,8 @@
         "en": "Fingers crossed"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-daumen"
@@ -185,8 +185,8 @@
         "en": "Your laugh is contagious"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-lachen"
@@ -202,8 +202,8 @@
         "en": "Glad we're friends"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-freunde"
@@ -219,8 +219,8 @@
         "en": "Proud of you"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-mutig"
@@ -236,8 +236,8 @@
         "en": "Get well soon"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-besserung"
@@ -253,8 +253,8 @@
         "en": "Have a good one"
       },
       "rule": {
-        "de": "Schreib einen Namen dazu, wenn du magst, und schick die Karte. Antworten geht, muss aber nicht.",
-        "en": "Add a name if you like and send the card. Replying is welcome, never required."
+        "de": "Name dazu, wenn du magst, dann schicken.",
+        "en": "Add a name if you like, then send."
       },
       "params": {
         "spiel": "warm-gruss"

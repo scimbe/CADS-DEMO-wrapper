@@ -4,6 +4,7 @@
   "sdk": "mdi-sdk/0.1",
   "kind": "turn",
   "mode": "turn",
+  "engine": "zug-z2:wort",
   "title": {
     "de": "Ein Wort für drei",
     "en": "One word for three"
@@ -13,12 +14,12 @@
     "en": "One clue, three words. Can they guess?"
   },
   "howto": {
-    "de": "Wähl drei von neun Wörtern und gib ein einziges Hinweiswort. Der andere tippt die drei Wörter. Jeder Treffer zählt.",
-    "en": "Pick three of nine words and give one single clue word. The other taps the three words. Every hit counts."
+    "de": "Drei von neun Wörtern, ein Hinweis. Treffer zählen.",
+    "en": "Three of nine words, one clue. Hits count."
   },
   "rule": {
-    "de": "Wähl drei von neun Wörtern und gib ein einziges Hinweiswort. Der andere tippt die drei Wörter. Jeder Treffer zählt.",
-    "en": "Pick three of nine words and give one single clue word. The other taps the three words. Every hit counts."
+    "de": "Drei von neun Wörtern, ein Hinweis. Treffer zählen.",
+    "en": "Three of nine words, one clue. Hits count."
   },
   "seats": {
     "de": [

@@ -14,12 +14,12 @@
     "en": "Pick an amount, share the link. Payment goes by PayPal."
   },
   "howto": {
-    "de": "Du sammelst: Name, Zweck, Personen, Betrag. Jede Person zahlt denselben Anteil per PayPal (ab 18).",
-    "en": "You collect: name, purpose, people, amount. Everyone pays the same share by PayPal (18+)."
+    "de": "Geld sammeln: alle zahlen gleich, PayPal (ab 18).",
+    "en": "Collect money: equal shares by PayPal (18+)."
   },
   "rule": {
-    "de": "Du sammelst: Name, Zweck, Personen, Betrag. Jede Person zahlt denselben Anteil per PayPal (ab 18).",
-    "en": "You collect: name, purpose, people, amount. Everyone pays the same share by PayPal (18+)."
+    "de": "Geld sammeln: alle zahlen gleich, PayPal (ab 18).",
+    "en": "Collect money: equal shares by PayPal (18+)."
   },
   "seats": {
     "de": [

@@ -13,12 +13,12 @@
     "en": "Invent your rock-paper-scissors. 5 words."
   },
   "howto": {
-    "de": "Leg fünf Wörter in einen Kreis: Jedes schlägt die zwei danach. Der andere testet drei Paare und nennt dann den Kreis.",
-    "en": "Put five words in a circle: each beats the next two. The other tests three pairs, then names the circle."
+    "de": "Fünf Wörter im Kreis. Der andere errät ihn.",
+    "en": "Five words in a circle. The other guesses."
   },
   "rule": {
-    "de": "Leg fünf Wörter in einen Kreis: Jedes schlägt die zwei danach. Der andere testet drei Paare und nennt dann den Kreis.",
-    "en": "Put five words in a circle: each beats the next two. The other tests three pairs, then names the circle."
+    "de": "Fünf Wörter im Kreis. Der andere errät ihn.",
+    "en": "Five words in a circle. The other guesses."
   },
   "seats": {
     "de": [
@@ -250,8 +250,8 @@
         "en": "Who gets in? Guess the secret rule."
       },
       "rule": {
-        "de": "Wer darf rein? Tipp Rein oder Raus und errate die geheime Regel. Vier richtige in Folge, dann kommt die nächste Regel. Eine Minute.",
-        "en": "Who gets in? Tap In or Out and guess the secret rule. Four right in a row brings the next rule. One minute."
+        "de": "Wer darf rein? Errate die geheime Regel.",
+        "en": "Who gets in? Guess the secret rule."
       },
       "params": {
         "spiel": "tuer"

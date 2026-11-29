@@ -4,6 +4,7 @@
   "sdk": "mdi-sdk/0.1",
   "kind": "turn",
   "mode": "turn",
+  "engine": "zug-z2:luecke",
   "title": {
     "de": "Füll die Lücke blind",
     "en": "Fill the gap blind"
@@ -13,12 +14,12 @@
     "en": "Words in, nonsense out."
   },
   "howto": {
-    "de": "Wähl eine Geschichte. Der andere füllt sechs Lücken, ohne sie zu kennen. Dann lest ihr sie zusammen.",
-    "en": "Pick a story. The other fills six gaps without seeing it. Then you read it together."
+    "de": "Geschichte wählen. Der andere füllt blind sechs Lücken.",
+    "en": "Pick a story. The other fills six gaps."
   },
   "rule": {
-    "de": "Wähl eine Geschichte. Der andere füllt sechs Lücken, ohne sie zu kennen. Dann lest ihr sie zusammen.",
-    "en": "Pick a story. The other fills six gaps without seeing it. Then you read it together."
+    "de": "Geschichte wählen. Der andere füllt blind sechs Lücken.",
+    "en": "Pick a story. The other fills six gaps."
   },
   "seats": {
     "de": [

@@ -14,12 +14,12 @@
     "en": "List to the group. Who brings what?"
   },
   "howto": {
-    "de": "Eine Liste für alle: dazuschreiben, „bringe ich“ oder „gekauft“ antippen, Link zurückschicken.",
-    "en": "One list for everyone: add, tap \"I'll bring it\" or \"bought\", send the link back."
+    "de": "Eine Liste für alle: dazuschreiben, abhaken, zurückschicken.",
+    "en": "One shared list: add, tick, send back."
   },
   "rule": {
-    "de": "Eine Liste für alle: dazuschreiben, „bringe ich“ oder „gekauft“ antippen, Link zurückschicken.",
-    "en": "One list for everyone: add, tap \"I'll bring it\" or \"bought\", send the link back."
+    "de": "Eine Liste für alle: dazuschreiben, abhaken, zurückschicken.",
+    "en": "One shared list: add, tick, send back."
   },
   "seats": {
     "de": [

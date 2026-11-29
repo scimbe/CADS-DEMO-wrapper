@@ -13,12 +13,12 @@
     "en": "Everyone swaps one word."
   },
   "howto": {
-    "de": "Ein Satz für alle. Abwechselnd tauscht ihr ein Wort aus. Nach fünf Zügen gilt das Gesetz.",
-    "en": "One rule for everyone. Take turns swapping one word. After five moves the law stands."
+    "de": "Ein Satz für alle. Abwechselnd ein Wort tauschen.",
+    "en": "One rule for all. Take turns swapping words."
   },
   "rule": {
-    "de": "Ein Satz für alle. Abwechselnd tauscht ihr ein Wort aus. Nach fünf Zügen gilt das Gesetz.",
-    "en": "One rule for everyone. Take turns swapping one word. After five moves the law stands."
+    "de": "Ein Satz für alle. Abwechselnd ein Wort tauschen.",
+    "en": "One rule for all. Take turns swapping words."
   },
   "seats": {
     "de": [

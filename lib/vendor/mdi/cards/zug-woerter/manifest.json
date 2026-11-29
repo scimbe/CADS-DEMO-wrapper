@@ -13,12 +13,12 @@
     "en": "Invent your own secret words."
   },
   "howto": {
-    "de": "Gib einem neuen Wort eine Bedeutung. Der andere rät, welcher Moment gemeint ist. Vier Runden, abwechselnd.",
-    "en": "Give a new word a meaning. The other guesses which moment you mean. Four rounds, taking turns."
+    "de": "Neues Wort erfinden. Der andere rät den Moment.",
+    "en": "Invent a word. The other guesses the moment."
   },
   "rule": {
-    "de": "Gib einem neuen Wort eine Bedeutung. Der andere rät, welcher Moment gemeint ist. Vier Runden, abwechselnd.",
-    "en": "Give a new word a meaning. The other guesses which moment you mean. Four rounds, taking turns."
+    "de": "Neues Wort erfinden. Der andere rät den Moment.",
+    "en": "Invent a word. The other guesses the moment."
   },
   "seats": {
     "de": [

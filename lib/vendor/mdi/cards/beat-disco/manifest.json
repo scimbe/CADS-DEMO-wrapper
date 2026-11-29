@@ -13,12 +13,12 @@
     "en": "Whoever wobbles becomes jury."
   },
   "howto": {
-    "de": "Musik an, alle tanzen. Stoppt die Musik, werden alle zur Statue. Wer wackelt, ist raus.",
-    "en": "Music on, everyone dances. When it stops, everyone freezes as a statue. Whoever wobbles is out."
+    "de": "Musik aus: alle erstarren. Wer wackelt, ist raus.",
+    "en": "Music stops: freeze. Whoever wobbles is out."
   },
   "rule": {
-    "de": "Musik an, alle tanzen. Stoppt die Musik, werden alle zur Statue. Wer wackelt, ist raus.",
-    "en": "Music on, everyone dances. When it stops, everyone freezes as a statue. Whoever wobbles is out."
+    "de": "Musik aus: alle erstarren. Wer wackelt, ist raus.",
+    "en": "Music stops: freeze. Whoever wobbles is out."
   },
   "seats": {
     "de": [

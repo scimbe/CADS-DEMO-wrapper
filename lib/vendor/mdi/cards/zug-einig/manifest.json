@@ -14,12 +14,12 @@
     "en": "You both rank 5 things. Where do you agree?"
   },
   "howto": {
-    "de": "Du schreibst 5 Möglichkeiten und ordnest sie, die andere Person ordnet auch. Gewonnen hat, worüber ihr euch am meisten einig seid.",
-    "en": "You write 5 options and rank them; the other person ranks too. What you agree on most wins."
+    "de": "5 Möglichkeiten schreiben, beide ordnen. Einigkeit gewinnt.",
+    "en": "Write 5 options, both rank. Agreement wins."
   },
   "rule": {
-    "de": "Du schreibst 5 Möglichkeiten und ordnest sie, die andere Person ordnet auch. Gewonnen hat, worüber ihr euch am meisten einig seid.",
-    "en": "You write 5 options and rank them; the other person ranks too. What you agree on most wins."
+    "de": "5 Möglichkeiten schreiben, beide ordnen. Einigkeit gewinnt.",
+    "en": "Write 5 options, both rank. Agreement wins."
   },
   "seats": {
     "de": [
@@ -63,8 +63,8 @@
         "en": "Who ranks alike?"
       },
       "rule": {
-        "de": "Ordne die Liste von Top bis Müll. Der andere ordnet auch. Am Ende seht ihr, wie einig ihr seid.",
-        "en": "Rank the list from top to trash. The other ranks too. At the end you see how much you agree."
+        "de": "Liste von Top bis Müll ordnen. Wie einig?",
+        "en": "Rank from top to trash. How much agreement?"
       },
       "params": {
         "spiel": "rangliste"

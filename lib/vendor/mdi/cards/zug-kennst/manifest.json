@@ -13,12 +13,12 @@
     "en": "Five questions. No excuses."
   },
   "howto": {
-    "de": "Beantworte fünf Fragen über dich. Der andere rät deine Antworten und stellt dann seine. Wer mehr richtig hat, kennt den anderen besser.",
-    "en": "Answer five questions about yourself. The other guesses your answers, then asks theirs. More right answers means you know each other better."
+    "de": "Fünf Fragen über dich. Der andere rät mit.",
+    "en": "Five questions about you. The other guesses."
   },
   "rule": {
-    "de": "Beantworte fünf Fragen über dich. Der andere rät deine Antworten und stellt dann seine. Wer mehr richtig hat, kennt den anderen besser.",
-    "en": "Answer five questions about yourself. The other guesses your answers, then asks theirs. More right answers means you know each other better."
+    "de": "Fünf Fragen über dich. Der andere rät mit.",
+    "en": "Five questions about you. The other guesses."
   },
   "seats": {
     "de": [

@@ -1,7 +1,7 @@
 {
   "repo": "scimbe/CADS-agent-marketplace",
   "path": "apps/mdi/src",
-  "commit": "0c6586c85022d01d33eb36fe0e3d96ae08c1b201",
+  "commit": "20444c413620eb0a1c2785c231eb67eec964913a",
   "files": {
     "contract/sdk.js": {
       "sha256": "584c5b945ff2e43e54743f3450a5f69ce35ffaaba1e38aaff4eac69750b643fa"
@@ -13,7 +13,7 @@
       "sha256": "7c61ad49586823a14c86f8751a0cd06b0bf359e8cdebc0e75e9afd395b10ecc3"
     },
     "engines/baukasten/engine.js": {
-      "sha256": "325b0a05fd33e95e3015a86080e217f13792157a39537910c503c6c5810c5379"
+      "sha256": "2a13ec699bacd3a5ed9d4e5e04e42335d6424066d5d71c82fda3f02a04d84d96"
     },
     "engines/baukasten/zug.js": {
       "sha256": "5603e87e2d4d50997334255060bb2e1e096918298490c401f5043af00f1dadac"
@@ -25,7 +25,7 @@
       "sha256": "83669fddb1e58de6e43d4fac9b67027a4ecb6fbf51a2ef3fe0b64f14f9e7c4a7"
     },
     "engines/baukasten/beispiele.js": {
-      "sha256": "83a3a1b71bc789289455a5750dd84f0d9eb47dee204377736fc967efcc815a55"
+      "sha256": "ae98dcfcdba8328a93880b6cda30d8fe71a03c3738e7cf137458aaf434477397"
     },
     "engines/baukasten/karte.js": {
       "sha256": "47e520be9f8765048b5d449c5597545869bf4d4802c1337074cde40ac89cbb0c"
