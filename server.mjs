@@ -32,6 +32,8 @@ import { createReports } from './lib/duell-report.mjs';
 import { createDeck } from './lib/duell-deck.mjs';
 import { createCredit } from './lib/duell-credit.mjs';
 import { createVouchers } from './lib/duell-voucher.mjs';
+import { createPlan } from './lib/duell-plan.mjs';
+import { createZahlung } from './lib/duell-zahlung.mjs';
 import { createMod } from './lib/duell-mod.mjs';
 import { createWeather } from './lib/duell-weather.mjs';
 import { createStats } from './lib/duell-stat.mjs';
@@ -1096,8 +1098,11 @@ const DUELL_AI = createDuellAi({ llmEnv: ENV, shared: DUELL.shared, auth: AUTH, 
 // Free cards: credit for use and reach, graded moderation, the community deck (lib/duell-deck.mjs). W2 reaches them over shared.
 const CREDIT = createCredit(), MOD = createMod();
 const DECK = createDeck({ shared: DUELL.shared, who: DUELL_AI.who, credit: CREDIT, mod: MOD, blockLink: (id) => SHORT.block(id) });
-const VOUCHERS = createVouchers({ shared: DUELL.shared, who: DUELL_AI.who, credit: CREDIT }); // "Aufladen per Gutschein": codes only from DUELL_VOUCHERS
-Object.assign(DUELL.shared, { credit: CREDIT, mod: MOD, vouchers: VOUCHERS });
+// who may build Freie Karte 2 (free quota, plans, day caps), one place: lib/duell-plan.mjs; payment: lib/duell-zahlung.mjs (none)
+const PLAN = createPlan({ credit: CREDIT, shared: DUELL.shared, who: DUELL_AI.who, zahlung: createZahlung(), vouchersOn: () => VOUCHERS.on(),
+  laufend: (owner) => BAU.laufend(owner), auftraege: (owner) => KLAERUNG.store.ids().map((id) => KLAERUNG.store.get(id)).filter((o) => o && o.owner === owner) });
+const VOUCHERS = createVouchers({ shared: DUELL.shared, who: DUELL_AI.who, credit: CREDIT, plan: PLAN }); // "Aufladen per Gutschein": codes only from DUELL_VOUCHERS
+Object.assign(DUELL.shared, { credit: CREDIT, mod: MOD, vouchers: VOUCHERS, plan: PLAN });
 const BILD = createBild({ shared: DUELL.shared, who: DUELL_AI.who, llm: DUELL_AI.cardLlm }); // KI-Bilder auf Wunsch (login, 30 s, checked before shown), lib/duell-bild.mjs
 const KLAERUNG = createKlaerung({ shared: DUELL.shared, who: DUELL_AI.who, llm: DUELL_AI.cardLlm, testers: createTesters({ acctOf: DUELL_AI.acctOf }) }); // Freie Karte 2 P1: Klaerungsdialog vor dem Bau (login, 16+, DUELL_KLAERUNG=on), lib/duell-klaerung.mjs
 const REPORTS = createReports({ shared: DUELL.shared, blockLink: (id) => SHORT.block(id), onCard: DECK, onBild: BILD }); // reporting AI content, seal check, reviewer view (lib/duell-report.mjs)
@@ -1141,6 +1146,7 @@ async function route(req, res) {
   if (await REPORTS.route(req, res, url)) return; // report, seal check (public); reviewer routes need DUELL_ADMIN_TOKEN
   if (await BILD.route(req, res, url)) return; // KI-Bilder: /api/duell/bild/* (login), /duell/bild/<id> (public by id), lib/duell-bild.mjs
   if (await KLAERUNG.route(req, res, url)) return; // Freie Karte 2: /api/duell/klaerung/* (login), lib/duell-klaerung.mjs
+  if (await PLAN.route(req, res, url)) return; // GET /api/duell/plan, /api/duell/plan/auftraege (login), lib/duell-plan.mjs
   if (await VOUCHERS.route(req, res, url)) return; // POST /api/duell/credit/redeem (login), lib/duell-voucher.mjs
   if (await DECK.route(req, res, url)) return; // community deck (public), use/thumbs/credit/appeal (login), review (DUELL_ADMIN_TOKEN)
   if (await PUSH.route(req, res, url)) return; // push: key, subscribe, unsubscribe, wake (public, a mark is the only address; own limits)
