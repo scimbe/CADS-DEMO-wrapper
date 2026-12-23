@@ -35,6 +35,14 @@ after(() => { proc?.kill(); cp?.close(); gate?.close(); });
 const as = (cookie) => ({ cookie: `ct_gate_session=${cookie}`, 'content-type': 'application/json' });
 const values = { location: 'Hamburg' };
 
+test('the host-bound cookie is accepted and its value goes to the control plane', async () => {
+  seen = [];
+  cpAnswer = () => [200, { items: [], total: 0 }];
+  const r = await fetch(`${base}/api/installations`, { headers: { cookie: '__Host-ct_gate_session=alice' } });
+  assert.equal(r.status, 200);
+  assert.equal(seen[0].headers['x-ct-gate-session'], 'alice');
+});
+
 test('anonymous visitors get a login answer and never reach the control plane', async () => {
   seen = [];
   for (const r of [await fetch(`${base}/api/installations`), await fetch(`${base}/api/installations`, { method: 'POST', body: '{}' })]) {
