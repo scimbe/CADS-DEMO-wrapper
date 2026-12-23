@@ -1141,6 +1141,7 @@ async function route(req, res) {
   // Freie Karte 2: /api/intern/* never on this (public, tunnelled) port, before any other route and whatever headers the request
   // carries; the build worker has its own listener (DUELL_BAU_PORT), and from its network this port answers nothing at all
   if (BAU.oeffentlichGesperrt(p, req.socket.remoteAddress)) { req.resume(); res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('not found'); return; }
+  if (await AUTH.exchange(req, res, url)) return; // host-bound gate: ct_gate_code / ct_gate_logout answered by the gate itself, relayed (lib/auth.mjs)
   if (await DUELL_AI.route(req, res, url)) return; // own limits and allowance, reads the login itself
   if (await DUELL_PROFILE.route(req, res, url)) return; // My Daily Idea profile, reads the login itself
   if (await REPORTS.route(req, res, url)) return; // report, seal check (public); reviewer routes need DUELL_ADMIN_TOKEN

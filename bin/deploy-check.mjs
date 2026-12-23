@@ -28,7 +28,7 @@ const CHECKS = [
   { name: 'page /duell', path: '/duell', ok: (r) => r.status === 200 },
   { name: 'status /api/status', path: '/api/status', ok: (r) => r.status === 200 },
   ...(auth ? [{
-    name: 'login path /auth/me', path: '/auth/me', headers: { cookie: 'ct_gate_session=deploy-check-not-a-session' },
+    name: 'login path /auth/me', path: '/auth/me', headers: { cookie: '__Host-ct_gate_session=deploy-check-not-a-session; ct_gate_session=deploy-check-not-a-session' },
     ok: async (r) => { if (r.status !== 200) return false; try { return (await r.json()).authenticated === false; } catch { return false; } },
   }] : []),
 ];

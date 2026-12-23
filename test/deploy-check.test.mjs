@@ -32,7 +32,7 @@ test('deploy-check: waits until the login path answers, reports when each check 
   assert.match(r.out, /PASS page \/duell after \d+ ms/); assert.match(r.out, /PASS status \/api\/status after \d+ ms/);
   const ms = Number(/PASS login path \/auth\/me after (\d+) ms/.exec(r.out)[1]);
   assert.ok(ms >= 700, `the 503 phase was not taken for ready (${ms} ms)`);
-  assert.ok(f.seen.some(([u, c]) => u === '/auth/me' && /^ct_gate_session=deploy-check-/.test(c)), 'sends a made-up session cookie, never a real one');
+  assert.ok(f.seen.some(([u, c]) => u === '/auth/me' && /^__Host-ct_gate_session=deploy-check-[^;]*; ct_gate_session=deploy-check-/.test(c)), 'sends a made-up session cookie, never a real one');
 });
 
 test('deploy-check: a login path that stays 503 (or answers as logged in) fails the deploy', async (t) => {
