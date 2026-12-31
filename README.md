@@ -291,7 +291,7 @@ Code: `lib/duell-ai.mjs`, `lib/duell-pots.mjs`, `lib/duell-seal.mjs`, `lib/duell
   Betreiber: Mail an `OPS_ALERT_MAIL` (SMTP `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_FROM`, Standard smtp.strato.de:465 TLS, no-reply@bunsenbrenner.org;
   Passwort nur aus der Datei `SMTP_PASS_FILE`), je Klasse hoechstens 1 pro Stunde; ohne `OPS_ALERT_MAIL` WARN im Log beim Start und je Ereignis.
   `/api/status` zeigt `ki: { ok, klasse, at }`, `bin/deploy-check.mjs` druckt `WARN ki <klasse>`. Aktive Pruefung auf dem Host: `bin/ki-pruefung.sh`
-  (1 Token Haiku, stuendlich per cron; Installation und Abschalten im Kopf des Skripts).
+  (1 Token Haiku, stuendlich per cron, Mail je Klasse hoechstens 1 am Tag mit den Schritten zur Behebung; Installation und Abschalten im Kopf des Skripts).
 - Tester-Schalter: `DUELL_TESTER_ACCTS` (Kommaliste von Login-E-Mail-Adressen) hebt nur die Tagesgrenze der Modellaufrufe der freien Karte
   auf `DUELL_TESTER_CALLS_PER_DAY` (Standard 300, sonst `DUELL_CREATE_CALLS_PER_DAY` = 30). Ein Konto ist seine E-Mail (`who()`:
   `'a' + HMAC(DUELL_AI_SALT, 'account:' + mail)`), nicht das Keycloak-Subjekt: wer sich mit einer anderen Adresse anmeldet (z. B. ueber HAW-GitLab

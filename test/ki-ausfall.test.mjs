@@ -301,7 +301,7 @@ function fakeApi() {
 }
 const sh = (env) => new Promise((ok) => execFile('sh', [SKRIPT], { env: { PATH: process.env.PATH, HOME: env.HOME, ...env } }, (e, stdout, stderr) => ok({ code: e ? e.code : 0, out: stdout, err: stderr })));
 
-test('host script: the same classes as the server for every case, 1 token of Haiku, the key only in the header; mail once per class and hour', async () => {
+test('host script: the same classes as the server for every case, 1 token of Haiku, the key only in the header; mail once per class and day, with the steps to fix it', async () => {
   const home = mkdtempSync(join(tmpdir(), 'ki-host-')), keyFile = join(home, 'anthropic.key'), pass = join(home, 'smtp.pass');
   writeFileSync(keyFile, 'sk-ant-HOSTTEST-0123456789\n'); writeFileSync(pass, 'GEHEIM"pass\\123\n');
   const a = await fakeApi(), s = await fakeSmtp();
@@ -321,7 +321,7 @@ test('host script: the same classes as the server for every case, 1 token of Hai
       assert.match(r.err, new RegExp(`FEHLER ${k} HTTP ${f.status}.*WARN: OPS_ALERT_MAIL fehlt`), f.name + ': ' + r.err);
       assert.ok(!(r.out + r.err).includes('HOSTTEST'), 'the key is never shown');
     }
-    // mail: the first ki-limit mails, the second within the hour does not, a ki-ausfall mails at once
+    // mail: the first ki-limit mails, the second within the day does not, a ki-ausfall mails at once
     a.status = 400; a.body = FAELLE[0].body;
     const m1 = await sh(mail); assert.match(m1.out, /FEHLER ki-limit HTTP 400 invalid_request_error; Mail an den Betreiber gesendet/, m1.out + m1.err);
     const m2 = await sh(mail); assert.match(m2.out, /Mail gedrosselt/);
@@ -334,6 +334,18 @@ test('host script: the same classes as the server for every case, 1 token of Hai
     assert.match(s.mails[0].data, /regain access on 2026-12-01/);
     assert.ok(!s.mails.some((m) => m.data.includes('HOSTTEST')));
     for (const r of [m1, m2, m3]) assert.ok(!(r.out + r.err).includes('GEHEIM'), 'the SMTP password is never shown');
+    // the mail says what to do; a rejected key: where to put the new one and what to restart
+    assert.match(s.mails[0].data, /SO BEHEBST DU ES[\s\S]*settings\/billing/);
+    a.status = 401; a.body = JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } });
+    const key = { ...mail, KI_PRUEFBEFEHL: '/opt/pruefen.sh' }, stand = join(home, 'stand', 'ki-key'), jetzt = () => Math.floor(Date.now() / 1000);
+    assert.match((await sh(key)).out, /FEHLER ki-key .*gesendet/);
+    const text = s.mails[2].data;
+    assert.ok(text.includes(`read -rs K && printf '%s\\n' "$K" > ${keyFile}; unset K`), text);
+    assert.match(text, /docker restart demos-wrapper mdi-bau/); assert.match(text, /\/opt\/pruefen\.sh/); assert.ok(!text.includes('HOSTTEST'));
+    // hourly runs: silent for 23 hours, the run after 24 hours mails again
+    writeFileSync(stand, `${jetzt() - 23 * 3600}\n`); assert.match((await sh(key)).out, /Mail gedrosselt/);
+    writeFileSync(stand, `${jetzt() - 24 * 3600 + 60}\n`); assert.match((await sh(key)).out, /gesendet/);
+    assert.equal(s.mails.length, 4);
     // no network at all: ki-ausfall
     const down = await sh({ ...base, KI_API: 'http://127.0.0.1:9' });
     assert.match(down.err, /FEHLER ki-ausfall HTTP 000/);
